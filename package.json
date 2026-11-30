@@ -1,0 +1,7 @@
+{
+  "name": "opinion-404",
+  "version": "1.0.0",
+  "description": "Group decisions that actually end. Rate, veto, done.",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

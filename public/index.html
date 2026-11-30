@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opinion 404: stop saying "I'm fine with anything"</title>
+<meta name="description" content="Make your group chat decide in 60 seconds. Rate, veto, done.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗳️</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+<style>
+:root{--bg:#1a1033;--bg2:#2a1b52;--ink:#fff7e6;--pk:#ff3d81;--cy:#2de2e6;--yl:#ffd23f;--gn:#5dff7a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);background:var(--bg);
+ background-image:linear-gradient(var(--bg2) 2px,transparent 2px),linear-gradient(90deg,var(--bg2) 2px,transparent 2px);
+ background-size:32px 32px;font:24px/1.2 'VT323',ui-monospace,Menlo,Consolas,monospace}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px)}
+h1,h2,.ps,button,.lk,.tab{font-family:'Press Start 2P',ui-monospace,Menlo,Consolas,monospace}
+main{max-width:860px;margin:0 auto;padding:12px 16px 48px}
+.top{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:10px 16px;background:#000;border-bottom:4px solid var(--pk);font-size:20px;flex-wrap:wrap}
+.top b{color:var(--gn)}
+.mini{font-size:10px;padding:6px 8px;background:var(--cy);color:#000;border:3px solid #fff;cursor:pointer}
+.hero{display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;padding:28px 0 8px;text-align:center}
+#ghost{width:156px;animation:fl 1.2s steps(4) infinite}
+#ghost svg{display:block;width:100%;height:auto;filter:drop-shadow(0 0 0 var(--cy))}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.g404{margin:0;font-size:clamp(54px,14vw,112px);line-height:1;color:var(--ink);
+ text-shadow:6px 0 var(--pk),-6px 0 var(--cy),0 8px #000;animation:gl 2.4s steps(1) infinite}
+@keyframes gl{0%,92%,100%{transform:translate(0)}94%{transform:translate(-6px,2px)}96%{transform:translate(6px,-2px)}98%{transform:translate(-3px,0)}}
+.sub{font-family:'Press Start 2P',monospace;font-size:clamp(11px,2.6vw,16px);line-height:1.8;margin:10px 0 0;color:var(--yl)}
+.fact{max-width:620px;margin:14px auto 26px;text-align:center;color:var(--cy)}
+.fact b{color:var(--yl);font-weight:400}
+.box{position:relative;border:4px solid var(--ink);background:var(--bg);padding:18px;margin:0 0 26px;box-shadow:8px 8px 0 var(--c,var(--pk))}
+.box:nth-of-type(odd){transform:rotate(-.4deg)}
+.box:nth-of-type(even){transform:rotate(.4deg)}
+.box h2{margin:-34px 0 14px;display:inline-block;background:var(--c,var(--pk));color:#000;font-size:12px;line-height:1.5;padding:7px 10px;border:3px solid var(--ink)}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tab{font-size:11px;padding:10px 12px;background:var(--bg2);color:var(--ink);border:3px solid var(--ink);cursor:pointer}
+.tab[aria-selected=true]{background:var(--yl);color:#000;box-shadow:0 4px 0 #000}
+input,textarea{width:100%;font:inherit;font-size:26px;color:var(--gn);background:#000;border:4px solid var(--cy);padding:10px 12px;outline:none;caret-color:var(--yl)}
+input:focus,textarea:focus{border-color:var(--yl);box-shadow:0 0 0 4px var(--pk)}
+textarea{min-height:130px;resize:vertical}
+.row{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+.btn{font-size:12px;padding:14px 16px;background:var(--yl);color:#000;border:4px solid #000;box-shadow:0 6px 0 #a67c00,0 6px 0 4px #000;cursor:pointer;transition:transform .08s steps(2)}
+.btn.alt{background:var(--cy);box-shadow:0 6px 0 #138a8e,0 6px 0 4px #000}
+.btn:hover{transform:translateY(-3px)}
+.btn:active{transform:translateY(5px);box-shadow:0 0 0 4px #000}
+:focus-visible{outline:4px dashed var(--pk);outline-offset:3px}
+.res ul{list-style:none;margin:0;padding:0}
+.res li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:2px dashed var(--bg2);flex-wrap:wrap}
+.res li:last-child{border:0}
+.res code{display:block;font:20px/1.1 'VT323',monospace;color:var(--cy);word-break:break-all}
+.res .why{margin:0 0 6px;color:var(--ink)}
+.res .why::before{content:"▶ ";color:var(--pk)}
+.lk{display:inline-block;font-size:10px;line-height:1.4;padding:8px 10px;background:var(--gn);color:#000;border:3px solid #000;text-decoration:none;box-shadow:3px 3px 0 #000;white-space:nowrap}
+.lk:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #000}
+.lk:active{transform:translate(3px,3px);box-shadow:none}
+.lk.big{font-size:12px;padding:12px 14px}
+.hit{color:var(--gn)}.miss{color:var(--pk)}
+.blink{animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.steps div{border:3px solid var(--cy);padding:12px;background:#000}
+.steps b{font:12px/1.6 'Press Start 2P',monospace;color:var(--yl);display:block;margin-bottom:6px}
+footer{text-align:center;color:var(--pk);font-size:20px;padding:0 16px 30px}
+footer b{color:var(--yl);font-weight:400}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>
+.lb{display:block;font-size:10px;line-height:1.6;margin:16px 0 8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.opt{padding:12px 0;border-bottom:2px dashed var(--bg2)}
+.opt:last-of-type{border:0}
+.on{font-size:30px;margin-bottom:8px;word-break:break-word}
+.lvs{display:flex;gap:6px;flex-wrap:wrap}
+.lv{font:10px 'Press Start 2P',ui-monospace,monospace;padding:11px 9px;background:var(--bg2);color:var(--ink);border:3px solid var(--ink);cursor:pointer;transition:transform .08s steps(2)}
+.lv:hover{transform:translateY(-2px)}
+.lv[aria-pressed=true]{background:var(--gn);color:#000;box-shadow:0 4px 0 #000;transform:translateY(-3px)}
+.lv.vt{margin-left:auto;border-color:var(--pk)}
+.lv.vt[aria-pressed=true]{background:var(--pk);color:#000}
+.bar{position:relative;display:flex;justify-content:space-between;gap:10px;padding:10px 12px;margin:10px 0;border:3px solid var(--ink);background:#000;overflow:hidden}
+.bf{position:absolute;inset:0 auto 0 0;background:var(--cy);opacity:.35;transition:width .4s steps(6)}
+.bar span,.bar b{position:relative}
+.bar b{font-weight:400;color:var(--yl);white-space:nowrap}
+.bar.win{border-color:var(--yl);box-shadow:4px 4px 0 var(--yl)}
+.bar.out span{text-decoration:line-through;color:#8a7fb0}
+.huge{font:clamp(16px,4.2vw,26px)/1.5 'Press Start 2P',ui-monospace,monospace;color:var(--gn);margin:6px 0 10px;word-break:break-word;text-shadow:3px 3px 0 #000}
+.nt{margin:6px 0}
+.nt::before{content:"▶ ";color:var(--pk)}
+.chip{display:inline-block;padding:2px 8px;margin:0 6px 6px 0;border:2px solid var(--cy);color:var(--cy)}
+.er{color:var(--pk);min-height:1.2em;margin:10px 0 0}
+a.lk{margin-right:8px}
+.pop{animation:pop .5s steps(4)}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+</style>
+</head>
+<body>
+<div class="top"><span><b>●</b> OPINION 404</span><span>NO MORE "I'M FINE WITH ANYTHING"</span><button class="mini" id="sfx" aria-pressed="true">SFX: ON</button></div>
+<main>
+<section class="hero">
+ <div id="ghost" aria-hidden="true"></div>
+ <div><h1 class="g404">404</h1><p class="sub">OPINION NOT FOUND.<br>LET'S FIX THAT.</p></div>
+</section>
+<p class="fact">Every group chat dies at "where should we eat?" Make a room, share the link, everyone rates and gets <b>one veto</b>. The winner shows up live. Silent friends are counted as <b>404</b>.</p>
+<div id="app"></div>
+</main>
+<footer>Built for the <b>404 Hackathon</b> with #DeployWithEmbarko. Rooms are anonymous and expire when the server resets.</footer>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let sfx=true;
+function beep(f=520,d=.08){if(!sfx)return;try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.value=f;g.gain.value=.04;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d)}catch(e){}}
+$('#sfx').onclick=e=>{sfx=!sfx;e.target.textContent='SFX: '+(sfx?'ON':'OFF');e.target.setAttribute('aria-pressed',sfx);beep(800)};
+(function(){const S=["....#####....","..#########..",".###########.",".#WWW###WWW#.",".#WBW###WBW#.",".#WWW###WWW#.","#############","#####ooo#####","#############","#############","##.###.###.##","#...#...#...#"];
+let r='';S.forEach((row,y)=>[...row].forEach((c,x)=>{const f={'#':'#fff7e6',W:'#ffffff',B:'#1a1033',o:'#ff3d81'}[c];if(f)r+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${f}"/>`}));
+$('#ghost').innerHTML=`<svg viewBox="0 0 13 12" shape-rendering="crispEdges">${r}</svg>`})();
+async function api(p,b){const r=await fetch(p,b?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw new Error(j.error||'Server error '+r.status);return j}
+const box=(t,c,b)=>`<section class="box" style="--c:${c}"><h2>${esc(t)}</h2>${b}</section>`;
+const LV=['NOPE','MEH','OK','YES'];
+const PRE=[['FOOD','What should we eat?','Biryani\nPizza\nMomos\nChinese\nSouth Indian'],['MOVIE','Which movie tonight?','Action\nComedy\nHorror\nRomance'],['TRIP','Where is the trip?','Goa\nManali\nRishikesh\nJaipur']];
+
+/* ---------- create ---------- */
+function create(){
+ $('#app').innerHTML=box('NEW ROOM','var(--pk)',`
+  <label class="ps lb" for="q">WHAT ARE WE DECIDING?</label>
+  <input id="q" maxlength="80" autocomplete="off" placeholder="Where do we eat tonight?">
+  <div class="chips">${PRE.map((p,i)=>`<button class="tab" data-i="${i}">${p[0]}</button>`).join('')}</div>
+  <label class="ps lb" for="op">OPTIONS, ONE PER LINE (2 TO 8)</label>
+  <textarea id="op" spellcheck="false" placeholder="Option one&#10;Option two"></textarea>
+  <label class="ps lb" for="pp">HOW MANY PEOPLE ARE IN THE CHAT?</label>
+  <input id="pp" type="number" min="2" max="50" value="4" inputmode="numeric">
+  <div class="row"><button class="btn" id="mk">CREATE ROOM</button></div>
+  <p class="er" id="er" role="alert"></p>`);
+ document.querySelectorAll('.chips .tab').forEach(b=>b.onclick=()=>{const p=PRE[b.dataset.i];$('#q').value=p[1];$('#op').value=p[2];beep(660)});
+ $('#mk').onclick=async()=>{
+  try{const d=await api('/api/rooms',{question:$('#q').value,options:$('#op').value.split('\n'),people:$('#pp').value});beep(1040,.2);location.href='/r/'+d.id}
+  catch(e){$('#er').textContent=e.message;beep(120,.25)}
+ };
+}
+
+/* ---------- room ---------- */
+async function room(id){
+ let d;
+ try{d=await api('/api/rooms/'+id)}catch(e){
+  $('#app').innerHTML=box('ROOM NOT FOUND','var(--pk)','<p class="nt">This room does not exist or was wiped. A real 404, no jokes.</p><div class="row"><a class="lk big" href="/">MAKE A NEW ROOM</a></div>');return}
+ let name='';try{name=localStorage.getItem('o404n')||''}catch(e){}
+ const sc=d.options.map(()=>1);let vt=null;
+ $('#app').innerHTML=box(d.question,'var(--pk)',`
+  <label class="ps lb" for="nm">YOUR NAME</label>
+  <input id="nm" maxlength="20" autocomplete="off" value="${esc(name)}" placeholder="So we know who is who">
+  <div id="form">${d.options.map((o,i)=>`<div class="opt"><div class="on">${esc(o)}</div><div class="lvs" data-i="${i}">${LV.map((l,k)=>`<button class="lv" data-k="${k}" aria-pressed="${k==1}">${l}</button>`).join('')}<button class="lv vt" data-v="${i}" aria-pressed="false">VETO!</button></div></div>`).join('')}</div>
+  <p class="nt">You get exactly one veto. Use it on the thing you can't live with.</p>
+  <div class="row"><button class="btn" id="go">LOCK MY VOTE</button></div>
+  <p class="er" id="er" role="alert"></p>`)+
+ box('LIVE BOARD','var(--cy)','<div id="bd"></div>')+
+ box('SHARE THE ROOM','var(--gn)',`<div class="row" style="margin-top:0"><a class="lk big" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encodeURIComponent(d.question+' Vote here (30 seconds): '+location.href)}">WHATSAPP</a><button class="lk big" id="cp" style="cursor:pointer">COPY LINK</button></div>`);
+ $('#form').onclick=e=>{
+  const b=e.target.closest('.lv');if(!b)return;beep(500+(+b.dataset.k||0)*120,.06);
+  if(b.dataset.v!==undefined){const i=+b.dataset.v;vt=vt===i?null:i;document.querySelectorAll('.vt').forEach(x=>x.setAttribute('aria-pressed',vt!==null&&+x.dataset.v===vt))}
+  else{const g=b.parentElement,i=+g.dataset.i;sc[i]=+b.dataset.k;g.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+ };
+ $('#go').onclick=async()=>{
+  const nm=$('#nm').value.trim();
+  try{const v=await api('/api/rooms/'+id+'/vote',{name:nm,scores:sc,veto:vt});try{localStorage.setItem('o404n',nm)}catch(e){}
+   $('#er').style.color='var(--gn)';$('#er').textContent='Vote locked. Vote again with the same name to change it.';beep(1040,.2);board(v,1)}
+  catch(e){$('#er').style.color='var(--pk)';$('#er').textContent=e.message;beep(120,.25)}
+ };
+ $('#cp').onclick=async e=>{try{await navigator.clipboard.writeText(location.href);e.target.textContent='COPIED!';beep(1040,.1)}catch(x){e.target.textContent='COPY FAILED'}setTimeout(()=>e.target.textContent='COPY LINK',1500)};
+ board(d);
+ setInterval(async()=>{if(document.hidden)return;try{board(await api('/api/rooms/'+id))}catch(e){}},4000);
+}
+let lastW=null;
+function board(d,pop){
+ const mx=Math.max(1,d.voters.length*3),w=d.winner;
+ const head=w===null?'<p class="nt">No votes yet. Be the first. Someone has to.</p>':
+  `<p class="ps" style="font-size:10px;color:var(--yl)">${d.done?'THE PEOPLE HAVE SPOKEN':'LEADING RIGHT NOW'}</p><p class="huge${pop||lastW!==w?' pop':''}">${esc(d.options[w])}</p>`+
+  (d.tie?'<p class="nt">Dead tie. The dice broke it, and it is the same roll for everyone.</p>':'')+
+  (d.relaxed?'<p class="nt">Everything got vetoed, so vetoes were ignored. Nobody is happy. That is democracy.</p>':'');
+ lastW=w;
+ const bars=d.options.map((o,i)=>`<div class="bar${w===i?' win':''}${d.vetoes[i]&&!d.relaxed?' out':''}"><div class="bf" style="width:${Math.round(d.totals[i]/mx*100)}%"></div><span>${w===i?'♛ ':''}${esc(o)}</span><b>${d.totals[i]}${d.vetoes[i]?' VETO x'+d.vetoes[i]:''}</b></div>`).join('');
+ const miss=d.missing?`<p class="nt"><b class="miss">${d.missing} x 404</b> OPINION NOT FOUND. Go chase them.</p>`:'<p class="nt hit">Everyone voted. No ghosts left.</p>';
+ $('#bd').innerHTML=head+bars+miss+`<p class="nt">Voted (${d.voters.length}/${d.people}):</p>`+d.voters.map(v=>`<span class="chip">${esc(v)}</span>`).join('');
+}
+
+const m=location.pathname.match(/^\/r\/([a-f0-9]{6})\/?$/i);
+m?room(m[1].toLowerCase()):create();
+</script>
+</body>
+</html>
